@@ -64,6 +64,9 @@ impl Display {
 
                 panic!("Surface error: out of memory!")
             }
+            Err(nannou::wgpu::SurfaceError::Timeout) => {
+                log::warn!("Surface error: frame skipped due to timeout");
+            }
             Err(e) => {
                 log::error!("Surface error: {:?}", e);
             }
